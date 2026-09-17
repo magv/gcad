@@ -1,0 +1,33 @@
+from pySecDec.algebra import Polynomial,ExponentiatedPolynomial
+from .return_arguments import *
+
+U = ExponentiatedPolynomial(expolist=[[1,1,0,0,0]], coeffs=['1'], polysymbols=['x0','x4','eps','U','F'], exponent='3*eps')
+
+F = ExponentiatedPolynomial(expolist=[[2,1,0,0,0], [1,2,0,0,0]], coeffs=['mt2', 'mt2'], polysymbols=['x0','x4','eps','U','F'], exponent='-2 - 2*eps')
+
+p = Polynomial(expolist=[[2,2,0,0,0]], coeffs=['1/4'], polysymbols=['x0','x4','eps','U','F'])
+
+finiteA_2_17_3_0__2_0_0_0_1_0_0_0_0 = return_arguments(
+
+name = 'finiteA_2_17_3_0__2_0_0_0_1_0_0_0_0',
+integration_variables = ['x0','x4'],
+regulators = ['eps'],
+real_parameters = ['s','t','mz2','mt2'],
+form_optimization_level = 3,
+form_work_space = '4G',
+requested_orders = [3],
+polynomials_to_decompose = [U,F],
+polynomial_names = ['U','F'],
+other_polynomials = [p],
+decomposition_method = 'iterative',
+#use_dreadnaut=True,
+#use_Pak = False,
+#use_light_Pak = False,
+#use_iterative_sort = False,
+#contour_deformation_polynomial = 'F',
+positive_polynomials = ['U','F'],
+prefactor = 'gamma(2 + 2*eps)',
+
+)
+
+print(finiteA_2_17_3_0__2_0_0_0_1_0_0_0_0)
