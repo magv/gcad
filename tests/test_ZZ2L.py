@@ -1,6 +1,9 @@
 """
 GCAD sign decompositions for the F polynomial of two-loop ZZ master integrals.
 The integrals are from Agarwal et al. (2020), https://arxiv.org/abs/2011.15113.
+
+Tests marked slow ran for more than 60 seconds but passed. 
+Tests marked intractable ran for more than 300 seconds and were stopped.
 """
 
 import ast
@@ -9,7 +12,6 @@ import pytest
 import sympy as sp
 from gcad.gcad import GCAD, greedy_mods_order, greedy_t1_order, merge
 
-pytestmark = pytest.mark.slow
 s, t, mz2, mt2 = sp.symbols("s t mz2 mt2")
 mass_values = {mt2: sp.Integer(1), mz2: sp.Rational(5, 18)}
 
@@ -206,6 +208,7 @@ def test_finiteA_5_314_6_0__0_2_0_1_1_1_0_0_1():
 # def test_finiteA_5_314_7_0__0_3_0_1_1_1_0_0_1():
 #     _run_integral("finiteA_5_314_7_0__0_3_0_1_1_1_0_0_1")
 
+@pytest.mark.intractable
 def test_finiteA_5_316_10_0__0_0_6_1_1_1_0_0_1():
     _run_integral("finiteA_5_316_10_0__0_0_6_1_1_1_0_0_1")
 
@@ -236,6 +239,7 @@ def test_finiteA_5_345_6_0__2_0_0_1_1_0_1_0_1():
 # def test_finiteA_5_345_9_0__5_0_0_1_1_0_1_0_1():
 #     _run_integral("finiteA_5_345_9_0__5_0_0_1_1_0_1_0_1")
 
+@pytest.mark.slow
 def test_finiteA_5_376_6_0__0_0_0_2_1_1_1_0_1():
     _run_integral("finiteA_5_376_6_0__0_0_0_2_1_1_1_0_1")
 
@@ -275,24 +279,28 @@ def test_finiteA_5_93_6_0__2_0_1_1_1_0_1_0_0():
 def test_finiteA_6_125_7_0__2_0_1_1_1_1_1_0_0():
     _run_integral("finiteA_6_125_7_0__2_0_1_1_1_1_1_0_0")
 
+@pytest.mark.intractable
 def test_finiteA_6_159_7_0__2_1_1_1_1_0_0_1_0():
     _run_integral("finiteA_6_159_7_0__2_1_1_1_1_0_0_1_0")
 
 def test_finiteA_6_190_7_0__0_2_1_1_1_1_0_1_0():
     _run_integral("finiteA_6_190_7_0__0_2_1_1_1_1_0_1_0")
 
+@pytest.mark.intractable
 def test_finiteA_6_317_7_0__2_0_1_1_1_1_0_0_1():
     _run_integral("finiteA_6_317_7_0__2_0_1_1_1_1_0_0_1")
 
 # def test_finiteA_6_317_8_0__3_0_1_1_1_1_0_0_1():
 #     _run_integral("finiteA_6_317_8_0__3_0_1_1_1_1_0_0_1")
 
+@pytest.mark.intractable
 def test_finiteA_6_318_7_0__0_2_1_1_1_1_0_0_1():
     _run_integral("finiteA_6_318_7_0__0_2_1_1_1_1_0_0_1")
 
 # def test_finiteA_6_318_8_0__0_3_1_1_1_1_0_0_1():
 #     _run_integral("finiteA_6_318_8_0__0_3_1_1_1_1_0_0_1")
 
+@pytest.mark.intractable
 def test_finiteA_6_377_10_0__5_0_0_1_1_1_1_0_1():
     _run_integral("finiteA_6_377_10_0__5_0_0_1_1_1_1_0_1")
 
@@ -305,6 +313,7 @@ def test_finiteA_6_377_10_0__5_0_0_1_1_1_1_0_1():
 # def test_finiteA_6_377_9_0__4_0_0_1_1_1_1_0_1():
 #     _run_integral("finiteA_6_377_9_0__4_0_0_1_1_1_1_0_1")
 
+@pytest.mark.intractable
 def test_finiteA_6_414_10_0__0_5_1_1_1_0_0_1_1():
     _run_integral("finiteA_6_414_10_0__0_5_1_1_1_0_0_1_1")
 
@@ -317,6 +326,7 @@ def test_finiteA_6_414_10_0__0_5_1_1_1_0_0_1_1():
 # def test_finiteA_6_414_9_0__0_4_1_1_1_0_0_1_1():
 #     _run_integral("finiteA_6_414_9_0__0_4_1_1_1_0_0_1_1")
 
+@pytest.mark.intractable
 def test_finiteA_7_381_10_0__4_0_1_1_1_1_1_0_1():
     _run_integral("finiteA_7_381_10_0__4_0_1_1_1_1_1_0_1")
 
@@ -329,6 +339,7 @@ def test_finiteA_7_381_10_0__4_0_1_1_1_1_1_0_1():
 # def test_finiteA_7_381_9_0__3_0_1_1_1_1_1_0_1():
 #     _run_integral("finiteA_7_381_9_0__3_0_1_1_1_1_1_0_1")
 
+@pytest.mark.intractable
 def test_finiteA_7_446_11_0__0_5_1_1_1_1_0_1_1():
     _run_integral("finiteA_7_446_11_0__0_5_1_1_1_1_0_1_1")
 
@@ -413,6 +424,7 @@ def test_finiteAx12_5_314_6_0__0_2_0_1_1_1_0_0_1():
 # def test_finiteAx12_5_314_7_0__0_3_0_1_1_1_0_0_1():
 #     _run_integral("finiteAx12_5_314_7_0__0_3_0_1_1_1_0_0_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_5_316_10_0__0_0_6_1_1_1_0_0_1():
     _run_integral("finiteAx12_5_316_10_0__0_0_6_1_1_1_0_0_1")
 
@@ -452,24 +464,28 @@ def test_finiteAx12_5_410_10_0__0_6_0_1_1_0_0_1_1():
 # def test_finiteAx12_5_410_8_0__0_4_0_1_1_0_0_1_1():
 #     _run_integral("finiteAx12_5_410_8_0__0_4_0_1_1_0_0_1_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_6_159_7_0__2_1_1_1_1_0_0_1_0():
     _run_integral("finiteAx12_6_159_7_0__2_1_1_1_1_0_0_1_0")
 
 def test_finiteAx12_6_190_7_0__0_2_1_1_1_1_0_1_0():
     _run_integral("finiteAx12_6_190_7_0__0_2_1_1_1_1_0_1_0")
 
+@pytest.mark.intractable
 def test_finiteAx12_6_317_7_0__2_0_1_1_1_1_0_0_1():
     _run_integral("finiteAx12_6_317_7_0__2_0_1_1_1_1_0_0_1")
 
 # def test_finiteAx12_6_317_8_0__3_0_1_1_1_1_0_0_1():
 #     _run_integral("finiteAx12_6_317_8_0__3_0_1_1_1_1_0_0_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_6_318_7_0__0_2_1_1_1_1_0_0_1():
     _run_integral("finiteAx12_6_318_7_0__0_2_1_1_1_1_0_0_1")
 
 # def test_finiteAx12_6_318_8_0__0_3_1_1_1_1_0_0_1():
 #     _run_integral("finiteAx12_6_318_8_0__0_3_1_1_1_1_0_0_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_6_377_10_0__5_0_0_1_1_1_1_0_1():
     _run_integral("finiteAx12_6_377_10_0__5_0_0_1_1_1_1_0_1")
 
@@ -482,6 +498,7 @@ def test_finiteAx12_6_377_10_0__5_0_0_1_1_1_1_0_1():
 # def test_finiteAx12_6_377_9_0__4_0_0_1_1_1_1_0_1():
 #     _run_integral("finiteAx12_6_377_9_0__4_0_0_1_1_1_1_0_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_6_414_10_0__0_5_1_1_1_0_0_1_1():
     _run_integral("finiteAx12_6_414_10_0__0_5_1_1_1_0_0_1_1")
 
@@ -494,6 +511,7 @@ def test_finiteAx12_6_414_10_0__0_5_1_1_1_0_0_1_1():
 # def test_finiteAx12_6_414_9_0__0_4_1_1_1_0_0_1_1():
 #     _run_integral("finiteAx12_6_414_9_0__0_4_1_1_1_0_0_1_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_7_381_10_0__4_0_1_1_1_1_1_0_1():
     _run_integral("finiteAx12_7_381_10_0__4_0_1_1_1_1_1_0_1")
 
@@ -506,6 +524,7 @@ def test_finiteAx12_7_381_10_0__4_0_1_1_1_1_1_0_1():
 # def test_finiteAx12_7_381_9_0__3_0_1_1_1_1_1_0_1():
 #     _run_integral("finiteAx12_7_381_9_0__3_0_1_1_1_1_1_0_1")
 
+@pytest.mark.intractable
 def test_finiteAx12_7_446_11_0__0_5_1_1_1_1_0_1_1():
     _run_integral("finiteAx12_7_446_11_0__0_5_1_1_1_1_0_1_1")
 
@@ -572,6 +591,7 @@ def test_finiteB_6_343_7_0__2_1_1_0_1_0_1_0_1():
 def test_finiteB_6_469_7_0__2_0_1_0_1_0_1_1_1():
     _run_integral("finiteB_6_469_7_0__2_0_1_0_1_0_1_1_1")
 
+@pytest.mark.intractable
 def test_finiteB_7_471_13_0__7_1_1_0_1_0_1_1_1():
     _run_integral("finiteB_7_471_13_0__7_1_1_0_1_0_1_1_1")
 
@@ -605,6 +625,7 @@ def test_finiteBx12_6_343_7_0__2_1_1_0_1_0_1_0_1():
 # def test_finiteBx12_6_343_9_0__4_1_1_0_1_0_1_0_1():
 #     _run_integral("finiteBx12_6_343_9_0__4_1_1_0_1_0_1_0_1")
 
+@pytest.mark.intractable
 def test_finiteBx12_7_471_13_0__7_1_1_0_1_0_1_1_1():
     _run_integral("finiteBx12_7_471_13_0__7_1_1_0_1_0_1_1_1")
 
@@ -626,6 +647,7 @@ def test_finiteC_5_158_6_0__0_2_1_1_1_0_0_1_0():
 # def test_finiteC_5_158_8_0__0_4_1_1_1_0_0_1_0():
 #     _run_integral("finiteC_5_158_8_0__0_4_1_1_1_0_0_1_0")
 
+@pytest.mark.intractable
 def test_finiteC_5_214_10_0__0_6_1_0_1_0_1_1_0():
     _run_integral("finiteC_5_214_10_0__0_6_1_0_1_0_1_1_0")
 
@@ -662,6 +684,7 @@ def test_finiteC_5_412_6_0__0_0_2_1_1_0_0_1_1():
 # def test_finiteC_5_412_9_0__0_0_5_1_1_0_0_1_1():
 #     _run_integral("finiteC_5_412_9_0__0_0_5_1_1_0_0_1_1")
 
+@pytest.mark.intractable
 def test_finiteC_6_215_11_0__6_1_1_0_1_0_1_1_0():
     _run_integral("finiteC_6_215_11_0__6_1_1_0_1_0_1_1_0")
 
@@ -674,6 +697,7 @@ def test_finiteC_6_215_11_0__6_1_1_0_1_0_1_1_0():
 # def test_finiteC_6_215_9_0__4_1_1_0_1_0_1_1_0():
 #     _run_integral("finiteC_6_215_9_0__4_1_1_0_1_0_1_1_0")
 
+@pytest.mark.intractable
 def test_finiteC_6_231_7_0__2_1_1_0_0_1_1_1_0():
     _run_integral("finiteC_6_231_7_0__2_1_1_0_0_1_1_1_0")
 
@@ -683,6 +707,7 @@ def test_finiteC_6_231_7_0__2_1_1_0_0_1_1_1_0():
 def test_finiteC_6_438_7_0__0_2_1_0_1_1_0_1_1():
     _run_integral("finiteC_6_438_7_0__0_2_1_0_1_1_0_1_1")
 
+@pytest.mark.intractable
 def test_finiteC_6_470_10_0__0_5_1_0_1_0_1_1_1():
     _run_integral("finiteC_6_470_10_0__0_5_1_0_1_0_1_1_1")
 
@@ -701,6 +726,7 @@ def test_finiteC_6_470_10_0__0_5_1_0_1_0_1_1_1():
 # def test_finiteC_6_470_9_0__0_4_1_0_1_0_1_1_1():
 #     _run_integral("finiteC_6_470_9_0__0_4_1_0_1_0_1_1_1")
 
+@pytest.mark.intractable
 def test_finiteC_6_476_10_0__0_0_5_1_1_0_1_1_1():
     _run_integral("finiteC_6_476_10_0__0_0_5_1_1_0_1_1_1")
 
@@ -713,9 +739,11 @@ def test_finiteC_6_476_10_0__0_0_5_1_1_0_1_1_1():
 # def test_finiteC_6_476_9_0__0_0_4_1_1_0_1_1_1():
 #     _run_integral("finiteC_6_476_9_0__0_0_4_1_1_0_1_1_1")
 
+@pytest.mark.intractable
 def test_finiteC_6_95_7_0__2_1_1_1_1_0_1_0_0():
     _run_integral("finiteC_6_95_7_0__2_1_1_1_1_0_1_0_0")
 
+@pytest.mark.intractable
 def test_finiteC_7_247_10_0__4_1_1_0_1_1_1_1_0():
     _run_integral("finiteC_7_247_10_0__4_1_1_0_1_1_1_1_0")
 
@@ -725,6 +753,7 @@ def test_finiteC_7_247_10_0__4_1_1_0_1_1_1_1_0():
 # def test_finiteC_7_247_9_0__3_1_1_0_1_1_1_1_0():
 #     _run_integral("finiteC_7_247_9_0__3_1_1_0_1_1_1_1_0")
 
+@pytest.mark.intractable
 def test_finiteC_7_478_10_0__0_4_1_1_1_0_1_1_1():
     _run_integral("finiteC_7_478_10_0__0_4_1_1_1_0_1_1_1")
 
@@ -749,6 +778,7 @@ def test_finiteCx12_5_158_6_0__0_2_1_1_1_0_0_1_0():
 # def test_finiteCx12_5_158_8_0__0_4_1_1_1_0_0_1_0():
 #     _run_integral("finiteCx12_5_158_8_0__0_4_1_1_1_0_0_1_0")
 
+@pytest.mark.intractable
 def test_finiteCx12_6_215_11_0__6_1_1_0_1_0_1_1_0():
     _run_integral("finiteCx12_6_215_11_0__6_1_1_0_1_0_1_1_0")
 
@@ -761,15 +791,18 @@ def test_finiteCx12_6_215_11_0__6_1_1_0_1_0_1_1_0():
 # def test_finiteCx12_6_215_9_0__4_1_1_0_1_0_1_1_0():
 #     _run_integral("finiteCx12_6_215_9_0__4_1_1_0_1_0_1_1_0")
 
+@pytest.mark.intractable
 def test_finiteCx12_6_231_7_0__2_1_1_0_0_1_1_1_0():
     _run_integral("finiteCx12_6_231_7_0__2_1_1_0_0_1_1_1_0")
 
 # def test_finiteCx12_6_231_8_0__3_1_1_0_0_1_1_1_0():
 #     _run_integral("finiteCx12_6_231_8_0__3_1_1_0_0_1_1_1_0")
 
+@pytest.mark.slow
 def test_finiteCx12_6_438_7_0__0_2_1_0_1_1_0_1_1():
     _run_integral("finiteCx12_6_438_7_0__0_2_1_0_1_1_0_1_1")
 
+@pytest.mark.intractable
 def test_finiteCx12_6_476_10_0__0_0_5_1_1_0_1_1_1():
     _run_integral("finiteCx12_6_476_10_0__0_0_5_1_1_0_1_1_1")
 
@@ -782,6 +815,7 @@ def test_finiteCx12_6_476_10_0__0_0_5_1_1_0_1_1_1():
 # def test_finiteCx12_6_476_9_0__0_0_4_1_1_0_1_1_1():
 #     _run_integral("finiteCx12_6_476_9_0__0_0_4_1_1_0_1_1_1")
 
+@pytest.mark.intractable
 def test_finiteCx12_7_247_10_0__4_1_1_0_1_1_1_1_0():
     _run_integral("finiteCx12_7_247_10_0__4_1_1_0_1_1_1_1_0")
 
@@ -791,6 +825,7 @@ def test_finiteCx12_7_247_10_0__4_1_1_0_1_1_1_1_0():
 # def test_finiteCx12_7_247_9_0__3_1_1_0_1_1_1_1_0():
 #     _run_integral("finiteCx12_7_247_9_0__3_1_1_0_1_1_1_1_0")
 
+@pytest.mark.intractable
 def test_finiteCx12_7_478_10_0__0_4_1_1_1_0_1_1_1():
     _run_integral("finiteCx12_7_478_10_0__0_4_1_1_1_0_1_1_1")
 
@@ -809,12 +844,14 @@ def test_finiteCx12_7_478_10_0__0_4_1_1_1_0_1_1_1():
 def test_finiteD_6_219_7_0__2_1_0_1_1_0_1_1_0():
     _run_integral("finiteD_6_219_7_0__2_1_0_1_1_0_1_1_0")
 
+@pytest.mark.intractable
 def test_finiteD_6_373_7_0__2_0_1_0_1_1_1_0_1():
     _run_integral("finiteD_6_373_7_0__2_0_1_0_1_1_1_0_1")
 
 # def test_finiteD_6_373_9_0__4_0_1_0_1_1_1_0_1():
 #     _run_integral("finiteD_6_373_9_0__4_0_1_0_1_1_1_0_1")
 
+@pytest.mark.intractable
 def test_finiteD_7_251_12_0__6_1_0_1_1_1_1_1_0():
     _run_integral("finiteD_7_251_12_0__6_1_0_1_1_1_1_1_0")
 
@@ -830,6 +867,7 @@ def test_finiteD_7_251_12_0__6_1_0_1_1_1_1_1_0():
 # def test_finiteD_7_251_17_0__11_1_0_1_1_1_1_1_0():
 #     _run_integral("finiteD_7_251_17_0__11_1_0_1_1_1_1_1_0")
 
+@pytest.mark.intractable
 def test_finiteD_7_375_13_0__7_1_1_0_1_1_1_0_1():
     _run_integral("finiteD_7_375_13_0__7_1_1_0_1_1_1_0_1")
 
