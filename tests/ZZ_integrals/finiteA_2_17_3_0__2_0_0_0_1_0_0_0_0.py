@@ -29,5 +29,3 @@ positive_polynomials = ['U','F'],
 prefactor = 'gamma(2 + 2*eps)',
 
 )
-
-print(finiteA_2_17_3_0__2_0_0_0_1_0_0_0_0)
