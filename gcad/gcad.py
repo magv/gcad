@@ -523,7 +523,7 @@ def merge(cells: list[Cell]) -> list[Cell]:
                         assert Cell_eq(c0[:k], c[:k])
                         assert Cell_eq(c0[k+1:], c[k+1:])
                         c = list(c)
-                        c[k] = AxisBound(c0[k].var, c0[k].point, c0[k].cell_lo, c[k].cell_hi)
+                        c[k] = AxisBound(c[k].var, c[k].point, c0[k].cell_lo, c[k].cell_hi)
                         merged = (c, idx)
                         break
             # Try to find cells to merge with along dimension k from above.
@@ -537,7 +537,7 @@ def merge(cells: list[Cell]) -> list[Cell]:
                         assert Cell_eq(c[:k], c2[:k])
                         assert Cell_eq(c[k+1:], c2[k+1:])
                         c = list(c)
-                        c[k] = AxisBound(c2[k].var, c2[k].point, c[k].cell_lo, c2[k].cell_hi)
+                        c[k] = AxisBound(c[k].var, c[k].point, c[k].cell_lo, c2[k].cell_hi)
                         merged = (c, idx)
                         break
             if merged is not None:
