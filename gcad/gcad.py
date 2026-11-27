@@ -48,7 +48,7 @@ from gcad_ext import (
 #from gcad.root_isolation import isolate_many_roots
 import sympy as sp
 from fractions import Fraction
-from .log import *
+from pielog import auto_log_trace, auto_trace, log, trace, trace_progress
 
 @dataclass(slots=True)
 class PolyRoot:

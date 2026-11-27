@@ -2,7 +2,7 @@
 name = "gcad"
 description = "Generic Cylindrical Algebraic Decomposition"
 requires-python = ">=3.10"
-dependencies = ["sympy>=1.13"]
+dependencies = ["pielog~=0.1", "sympy>=1.13"]
 readme = "README.md"
 license = "GPL-3.0-or-later"
 classifiers = [
@@ -42,7 +42,6 @@ gcad_ext = [
     "flint_tools.cpp",
     "gcad.cpp",
     "gcad_ext.pyx",
-    "logging.cpp",
     "root_isolation.cpp",
     "shortest_fraction_between.cpp",
 ]
@@ -53,7 +52,6 @@ sources = ["gcad_ext/gcad_ext.pyx"]
 depends = [
     "gcad_ext/flint_tools.cpp",
     "gcad_ext/gcad.cpp",
-    "gcad_ext/logging.cpp",
     "gcad_ext/root_isolation.cpp",
     "gcad_ext/shortest_fraction_between.cpp",
 ]

@@ -8,6 +8,7 @@ from fractions import Fraction
 from libc.stddef cimport size_t
 from libc.stdlib cimport calloc, free
 from libcpp.vector cimport vector
+import pielog
 from sympy import Poly, Symbol
 
 # FLINT <-> Python conversion utils
@@ -306,27 +307,6 @@ def factor(poly: object):
         fmpz_mpoly_clear(&mp, &ctx)
         fmpz_mpoly_ctx_clear(&ctx)
 
-# Logging API
-
-cdef extern from "logging.cpp" nogil:
-    void log_start()
-    void log_stop()
-    void _log "log"(const char *fmt, ...)
-    void _trace_enter "trace_enter"(const char *fmt, ...)
-    void _trace_exit "trace_exit"()
-    void _log_trace_enter "log_trace_enter"(const char *fmt, ...)
-    void _log_trace_exit "log_trace_exit"()
-    void _trace_text "trace_text"(const char *fmt, ...)
-    void _trace_progress "trace_progress"(double items_done, double items_total)
-
-def log(text: str): _log("{}", text.encode("utf-8"))
-def trace_enter(text: str): _trace_enter("{}", text.encode("utf-8"))
-def trace_exit(): _trace_exit()
-def log_trace_enter(text: str): _log_trace_enter("{}", text.encode("utf-8"))
-def log_trace_exit(): _log_trace_exit()
-def trace_text(text: str): _trace_text("{}", text.encode("utf-8"))
-def trace_progress(items_done: int|float, items_total: int|float): _trace_progress(items_done, items_total)
-
 # API
 
 cdef extern from "shortest_fraction_between.cpp" nogil:
@@ -598,5 +578,3 @@ def RSFC(
             for mp in pr_k:
                 fmpz_mpoly_clear(&mp, &ctx)
         fmpz_mpoly_ctx_clear(&ctx)
-
-log_start()

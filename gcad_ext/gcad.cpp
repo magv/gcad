@@ -2,6 +2,7 @@
 #include <flint/fmpq_poly.h>
 #include <flint/fmpz_mpoly.h>
 #include <flint/fmpz_poly.h>
+#include <pielog.h>
 #include <set>
 
 using std::set;
@@ -412,7 +413,7 @@ RSFC(const vector<fmpz_mpoly_struct> &positives,
         }
     }
     fmpq_mpoly_ctx_clear(&ctx);
-    log("Accepted {} cells, rejected {}", cells.size(), n_rejected);
-    log("Early exits: {}", n_early_exits);
+    pr("Accepted {} cells, rejected {}", cells.size(), n_rejected);
+    pr("Early exits: {}", n_early_exits);
     return cells;
 }
