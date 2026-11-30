@@ -2,7 +2,7 @@
 name = "gcad"
 description = "Generic Cylindrical Algebraic Decomposition"
 requires-python = ">=3.10"
-dependencies = ["pielog~=0.1", "sympy>=1.13"]
+dependencies = ["sympy>=1.13", "pielog~=0.1"]
 readme = "README.md"
 license = "GPL-3.0-or-later"
 classifiers = [
@@ -24,7 +24,7 @@ testpaths = ["tests"]
 markers = ["slow", "intractable"]
 
 [build-system]
-requires = ["cython>=3.1", "setuptools>=79", "setuptools-scm[simple]>=9.2"]
+requires = ["cython>=3.1", "setuptools>=79", "setuptools-scm[simple]>=9.2", "pielog~=0.1"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
